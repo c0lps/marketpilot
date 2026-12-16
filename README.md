@@ -1,10 +1,10 @@
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <img src="docs/assets/reborn.png" width="100%" alt="重生之我在大陆炒美股｜MarketPilot · 上海 21:30，纽约 09:30" />
+  <img src="docs/assets/reborn.png" width="100%" alt="重生之我在东印度炒美股｜MarketPilot · 加尔各答 19:00，纽约 09:30" />
 </p>
 
-<h1 align="center">重生之我在大陆炒美股</h1>
+<h1 align="center">重生之我在东印度炒美股</h1>
 
 <p align="center">
   <strong>上辈子，我追过的每一条「突发」，点开原文都叫「上周四」。</strong><br>
@@ -20,9 +20,9 @@
 
 ## 序章｜这次，我先看日期
 
-我重生了。回到七月的一个交易日，北京时间晚上九点二十九分。
+我重生了。七月的加尔各答，当地时间傍晚六点五十九分，离纽约开盘还有一分钟。
 
-空调还在滴水，外卖还没拆，手机又震了。
+季风雨敲着铁皮雨棚。我刚掀开一盒加尔各答香饭，勺子还没碰到那颗土豆，手机又震了。
 
 > **美股交流群（免打扰）**　99+  
 > 老王：突发！特斯拉重大利好！  
@@ -68,8 +68,8 @@
 准备好 **Python 3.12、uv、Node.js、npm**。以下命令适用于 macOS 终端。基础看盘无需 DeepSeek 密钥，行情覆盖与延迟取决于数据源。
 
 ```bash
-git clone https://github.com/c0lps/reborn-trading-us-stocks-from-mainland-china.git
-cd reborn-trading-us-stocks-from-mainland-china
+git clone https://github.com/c0lps/reborn-trading-us-stocks-from-east-india.git
+cd reborn-trading-us-stocks-from-east-india
 uv sync --frozen --python 3.12
 npm --prefix frontend ci
 npm --prefix frontend run build
@@ -125,7 +125,7 @@ codex mcp add marketpilot -- "$PWD/scripts/mcp.sh"
 
 发布时间：上周四。
 
-这次，我把外卖趁热吃完了。
+这一次，香饭还是热的。那颗土豆也是。
 
 **如果你也有一个老王，点颗 Star，再把这个仓库发给他。**  
-要是老王找到了 bug，欢迎他[带着标的、时间和基准来提 Issue](https://github.com/c0lps/reborn-trading-us-stocks-from-mainland-china/issues)。
+要是老王找到了 bug，欢迎他[带着标的、时间和基准来提 Issue](https://github.com/c0lps/reborn-trading-us-stocks-from-east-india/issues)。

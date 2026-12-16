@@ -1,10 +1,10 @@
 <p align="center"><strong>English</strong> · <a href="README.md">简体中文</a></p>
 
 <p align="center">
-  <img src="docs/assets/flight-deck.svg" width="100%" alt="MarketPilot — a local-first research desk for US equities" />
+  <img src="docs/assets/reborn-en.png" width="100%" alt="Reborn: Trading US Stocks from East India | MarketPilot · Kolkata 19:00, New York 09:30" />
 </p>
 
-<h1 align="center">Reborn: Trading US Stocks from Mainland China</h1>
+<h1 align="center">Reborn: Trading US Stocks from East India</h1>
 
 <p align="center">
   <strong>In my first life, every “breaking story” I chased was dated last Thursday.</strong><br>
@@ -20,9 +20,9 @@
 
 ## Prologue · This time, I check the date
 
-I got a second shot at life. It was a trading day in July, 9:29 p.m. in Shanghai.
+I got a second shot at life. Kolkata, one July evening. It was 6:59 p.m. local time, one minute before the opening bell in New York.
 
-The AC was dripping. My takeout was still in the bag. My phone buzzed.
+Monsoon rain rattled the tin awning. I’d just opened a box of Kolkata biryani. My spoon was inches from the potato when my phone buzzed.
 
 > **US Stocks Group Chat (muted)**　99+ unread  
 > Wang: BREAKING. Huge news for Tesla.  
@@ -64,8 +64,8 @@ The gray line is SPY. The colored line is TSLA. Switch the benchmark to QQQ. Doe
 You’ll need **Python 3.12, uv, Node.js and npm**. These commands target macOS. Basic charting doesn’t require a DeepSeek key. Market data coverage and delays depend on the provider.
 
 ```bash
-git clone https://github.com/c0lps/reborn-trading-us-stocks-from-mainland-china.git
-cd reborn-trading-us-stocks-from-mainland-china
+git clone https://github.com/c0lps/reborn-trading-us-stocks-from-east-india.git
+cd reborn-trading-us-stocks-from-east-india
 uv sync --frozen --python 3.12
 npm --prefix frontend ci
 npm --prefix frontend run build
@@ -125,7 +125,7 @@ Then ask:
 
 Published: last Thursday.
 
-This time, I ate my dinner while it was hot.
+This time, the biryani was still hot. So was the potato.
 
 **If there’s a Wang in your group chat, star this repo and send him the link.**  
-If he spots a bug, [ask him for the ticker, timestamp and benchmark](https://github.com/c0lps/reborn-trading-us-stocks-from-mainland-china/issues).
+If he spots a bug, [ask him for the ticker, timestamp and benchmark](https://github.com/c0lps/reborn-trading-us-stocks-from-east-india/issues).
