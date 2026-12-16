@@ -1,3 +1,5 @@
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+
 <p align="center">
   <img src="docs/assets/reborn.png" width="100%" alt="重生之我在大陆炒美股｜MarketPilot · 上海 21:30，纽约 09:30" />
 </p>
@@ -66,8 +68,8 @@
 准备好 **Python 3.12、uv、Node.js、npm**。以下命令适用于 macOS 终端。基础看盘无需 DeepSeek 密钥，行情覆盖与延迟取决于数据源。
 
 ```bash
-git clone https://github.com/c0lps/marketpilot.git
-cd marketpilot
+git clone https://github.com/c0lps/reborn-trading-us-stocks-from-mainland-china.git
+cd reborn-trading-us-stocks-from-mainland-china
 uv sync --frozen --python 3.12
 npm --prefix frontend ci
 npm --prefix frontend run build
@@ -126,4 +128,4 @@ codex mcp add marketpilot -- "$PWD/scripts/mcp.sh"
 这次，我把外卖趁热吃完了。
 
 **如果你也有一个老王，点颗 Star，再把这个仓库发给他。**  
-要是老王找到了 bug，欢迎他[带着标的、时间和基准来提 Issue](https://github.com/c0lps/marketpilot/issues)。
+要是老王找到了 bug，欢迎他[带着标的、时间和基准来提 Issue](https://github.com/c0lps/reborn-trading-us-stocks-from-mainland-china/issues)。
