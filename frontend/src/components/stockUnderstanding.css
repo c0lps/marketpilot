@@ -1,0 +1,241 @@
+/* 结论优先视图的局部样式：单色文字，靠字号与留白分层，不改动全局样式。 */
+.stock-understanding {
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+ padding: 20px 22px 24px;
+ max-width: 100%;
+ min-width: 0;
+ color: var(--text, #e8e8e8);
+}
+
+.stock-understanding-head {
+ display: block;
+ padding: 0;
+ margin: 0;
+ min-height: 0;
+ background: none;
+ border: 0;
+}
+
+.stock-understanding-head h2 {
+ margin: 0;
+ font-size: 24px;
+ font-weight: 600;
+ line-height: 1.35;
+}
+
+.stock-understanding-question {
+ margin: 6px 0 0;
+ font-size: 16px;
+ line-height: 1.5;
+}
+
+.stock-understanding-small {
+ margin: 0;
+ font-size: 12px;
+ line-height: 1.6;
+ opacity: 0.72;
+}
+
+.stock-understanding-asks {
+ margin: 0;
+ padding: 0;
+ list-style: none;
+ display: flex;
+ flex-direction: row;
+ flex-wrap: wrap;
+ gap: 4px 18px;
+ font-size: 13px;
+ line-height: 1.6;
+ opacity: 0.9;
+}
+
+.stock-understanding-alert {
+ margin: 0;
+ font-size: 13px;
+ line-height: 1.6;
+}
+
+.stock-understanding-events,
+.stock-understanding-report {
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+ min-width: 0;
+}
+
+.stock-understanding-events h3,
+.stock-understanding-report h3 {
+ margin: 0;
+ font-size: 14px;
+ font-weight: 600;
+ letter-spacing: 0.02em;
+ opacity: 0.86;
+}
+
+.stock-understanding-event {
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ padding: 16px 18px;
+ border: 1px solid rgba(255, 255, 255, 0.1);
+ border-radius: 12px;
+ min-width: 0;
+}
+
+.stock-understanding-event h4 {
+ margin: 0;
+ font-size: 16px;
+ font-weight: 600;
+ line-height: 1.45;
+ overflow-wrap: anywhere;
+}
+
+.stock-understanding-meta {
+ margin: 0;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 4px 12px;
+ font-size: 12px;
+ line-height: 1.6;
+ opacity: 0.72;
+}
+
+.stock-understanding-impact {
+ margin: 0;
+ font-size: 14px;
+ font-weight: 600;
+ line-height: 1.6;
+}
+
+.stock-understanding-impact.up {
+ color: inherit;
+ border-left: 2px solid currentColor;
+ padding-left: 10px;
+}
+
+.stock-understanding-impact.down {
+ color: inherit;
+ border-left: 2px dashed currentColor;
+ padding-left: 10px;
+}
+
+.stock-understanding-reason,
+.stock-understanding-summary {
+ margin: 0;
+ font-size: 13px;
+ line-height: 1.75;
+ white-space: pre-wrap;
+ overflow-wrap: anywhere;
+}
+
+.stock-understanding-links {
+ margin: 0;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px 12px;
+ font-size: 12px;
+ line-height: 1.6;
+}
+
+.stock-understanding-links a {
+ color: inherit;
+ text-decoration: underline;
+ text-underline-offset: 2px;
+ overflow-wrap: anywhere;
+}
+
+.stock-understanding-time {
+ margin: 0;
+ font-size: 12px;
+ line-height: 1.6;
+ opacity: 0.72;
+}
+
+.stock-understanding-horizons {
+ margin: 0;
+ display: grid;
+ gap: 10px;
+ grid-template-columns: 1fr;
+}
+
+.stock-understanding-horizons div {
+ display: flex;
+ flex-direction: column;
+ gap: 2px;
+ padding: 10px 12px;
+ border: 1px solid rgba(255, 255, 255, 0.1);
+ border-radius: 10px;
+}
+
+.stock-understanding-horizons dt {
+ font-size: 13px;
+ font-weight: 600;
+ line-height: 1.5;
+}
+
+.stock-understanding-horizons dd {
+ margin: 0;
+ font-size: 12px;
+ line-height: 1.65;
+ opacity: 0.8;
+}
+
+.stock-understanding-action {
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ align-items: flex-start;
+ padding-top: 4px;
+}
+
+.stock-understanding-action .primary {
+ min-height: 40px;
+ padding: 0 18px;
+ font-size: 14px;
+}
+
+.stock-understanding-advanced {
+ border-top: 1px solid rgba(255, 255, 255, 0.1);
+ padding-top: 12px;
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+}
+
+.stock-understanding-advanced summary {
+ cursor: pointer;
+ font-size: 13px;
+ line-height: 1.6;
+}
+
+/* Keep mounted drafts while making the closed tools genuinely invisible. */
+.stock-understanding-advanced:not([open]) > :not(summary) {
+ display: none !important;
+}
+
+.stock-understanding-advanced .stock-understanding-small {
+ max-width: 62ch;
+}
+
+@media (max-width: 430px) {
+ .stock-understanding {
+  padding: 14px 14px 18px;
+  gap: 14px;
+ }
+
+ .stock-understanding-head h2 {
+  font-size: 20px;
+ }
+
+ .stock-understanding-event {
+  padding: 13px 12px;
+ }
+
+ .stock-understanding-meta,
+ .stock-understanding-time,
+ .stock-understanding-small {
+  overflow-wrap: anywhere;
+ }
+}

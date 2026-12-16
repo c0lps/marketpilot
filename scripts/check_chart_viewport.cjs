@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),ts=require('../frontend/node_modules/typescript');
+const exportsObject={};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('frontend/src/lib/chartViewport.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:exportsObject,require(){return {dateET(value){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date(value))}}}});
+const preserve=exportsObject.preserveViewport,plain=value=>JSON.parse(JSON.stringify(value));
+const bars=Array.from({length:100},(_,i)=>1790946000+i*60),range={from:20,to:40};
+assert.deepEqual(plain(preserve(bars,bars.slice(10),range,'5m')),{from:10,to:30});
+assert.deepEqual(plain(preserve(bars,bars.slice(10),{from:20.5,to:40.5},'5m')),{from:10.5,to:30.5});
+const appended=[...bars,bars.at(-1)+60];
+assert.deepEqual(plain(preserve(bars,appended,{from:75,to:103},'5m')),{from:76,to:104});
+assert.deepEqual(plain(preserve(bars,[...bars.slice(1),bars.at(-1)+60],{from:75,to:103},'5m')),{from:75,to:103});
+assert.deepEqual(plain(preserve(bars,appended,range,'5m')),range);
+assert.deepEqual(plain(preserve(bars,bars.slice(30),range,'5m')),{from:-.5,to:10});
+assert.equal(preserve(bars,bars.slice(50),range,'5m'),null);
+const tomorrow=Array.from({length:10},(_,i)=>bars[0]+86400+i*60);
+assert.equal(preserve(bars,tomorrow,{from:75,to:103},'1m'),null);
+assert.equal(preserve([],bars,null,'1d'),null);
+console.log('PASS: historical timestamp anchoring, fractional zoom, append/live follow, rolling removal, clamp, new NY day reset');

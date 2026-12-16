@@ -1,0 +1,47 @@
+/* 官方日度平价收益率曲线：单一文字色 + 字号/留白分层，窄屏不横向溢出。 */
+.treasury-curve{margin-top:14px;border:1px solid #293d4e;border-radius:8px;background:#0f1824;padding:14px;min-width:0}
+.treasury-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.treasury-head h3{margin:0;font-size:13px;font-weight:550;letter-spacing:.2px;color:#d7e3ef}
+.treasury-sub{margin:5px 0 0;font-size:11px;line-height:1.7;color:#8da2b8}
+.treasury-toggle{flex-shrink:0;border:1px solid #365849;border-radius:5px;padding:7px 11px;font-size:11px;color:#a9e0cd;background:#16261f}
+.treasury-toggle:hover{border-color:#4d816e}
+.treasury-hint{margin:10px 0 0;font-size:11px;color:#778a9f}
+.treasury-body{margin-top:12px;min-width:0}
+.treasury-meta{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #223142;padding-top:10px}
+.treasury-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:0;flex:1;min-width:0}
+.treasury-dates dt{font-size:11px;color:#8197ae;margin-bottom:3px}
+.treasury-dates dd{margin:0;font-size:12px;color:#d2ddea;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.treasury-status{display:flex;flex-direction:column;gap:5px;font-size:11px;line-height:1.6;color:#8da2b8;max-width:420px}
+.treasury-compare{display:inline-flex;align-items:center;gap:7px;margin:12px 0 4px;font-size:11px;color:#9fb4c8}
+.treasury-compare input{width:auto;margin:0}
+.treasury-chart{min-width:0;margin-top:6px}
+.treasury-chart svg{width:100%;height:auto;display:block;min-height:180px}
+.treasury-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:#9fb4c8;margin:2px 0 10px}
+.treasury-legend span{display:inline-flex;align-items:center;gap:6px}
+.treasury-legend i{display:inline-block;width:16px;height:2px;border-radius:2px}
+.treasury-table-wrap{max-width:100%;overflow:auto;max-height:330px;border:1px solid #223142;border-radius:6px}
+.treasury-table-wrap table{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}
+.treasury-table-wrap caption{caption-side:top;text-align:left;padding:8px 10px;font-size:11px;color:#8da2b8}
+.treasury-table-wrap th,.treasury-table-wrap td{padding:6px 10px;border-top:1px solid #1e2c3b;text-align:right;white-space:nowrap}
+.treasury-table-wrap thead th{position:sticky;top:0;background:#132231;color:#a9bccf;font-weight:500;text-align:right}
+.treasury-table-wrap tbody th{text-align:left;font-weight:400;color:#c3d2e0}
+.treasury-table-wrap td{color:#d2ddea}
+.treasury-spreads{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.treasury-spreads>div{border:1px solid #223142;border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.treasury-spreads span{font-size:11px;color:#8197ae}
+.treasury-spreads strong{font-size:18px;font-weight:500;color:#d7e3ef;font-variant-numeric:tabular-nums}
+.treasury-spreads small{font-size:11px;color:#8da2b8}
+.treasury-note{font-size:11px;line-height:1.8;color:#778a9f;margin:12px 0 0}
+.treasury-limits{margin:8px 0 0;padding-left:16px;font-size:11px;line-height:1.8;color:#778a9f}
+@media(max-width:520px){
+ .treasury-curve{padding:11px}
+ .treasury-head h3{font-size:12px}
+ .treasury-status{max-width:none}
+ .treasury-chart svg{min-height:150px}
+}
+
+.treasury-table-wrap:focus-visible{outline:2px solid #76d5b4;outline-offset:2px}
+
+.treasury-spreads button{font:inherit;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px;padding:8px 10px;cursor:pointer;text-align:left;display:grid;gap:4px}
+.treasury-copy-scan{align-self:center}
+.treasury-table-wrap tr[title]{cursor:copy}

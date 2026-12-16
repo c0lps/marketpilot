@@ -1,0 +1,15 @@
+# TradingView对照读取的HTTP断连处理（2026-10-20）
+
+浏览器卸载对照页会abort fetch，但普通FastAPI GET不会自动取消服务器协程。原接口不监听ASGI http.disconnect，已断连的请求仍可占用单个历史worker到12s上限。Codex合成ASGI探针确认断连150ms后工作仍运行；真实Uvicorn TCP＋实际adapter／合成子进程中，遗留的2s请求让下一请求等待约2014ms。
+
+新增 request_lifetime.serve_until_disconnect，仅接入显式provider=tradingview的history GET。事件式等待receive，不循环短轮询；GET初始http.request或disconnect作为就绪检查点，避免固定毫秒等待或猜测BaseHTTPMiddleware调度层数。已断连不启动请求factory；工作完成与断连同轮时保留已完成结果；仅断连时取消本请求coroutine，等待清理后以499结束。父任务取消仍传播CancelledError，上游异常保持原行为；默认Yahoo／其他路由／付费模型任务未接入此helper。
+
+所有退出路径回收本请求operation和monitor，通过现有accepted_work.complete_cleanup处理重复取消，包含已完成任务的异常收集；接收层故障不冒充正常断连。工厂须创建该请求的新coroutine，不能把共享模型Task传给helper。取消只沿该请求进入Service和adapter，排队者取消不杀另一活请求，也不写来源故障冷却。
+
+DSH Flash/Low实现初版helper、路由接入与11项测试，20步检查点结束时未保存说明／完成相关回归。Codex独立发现两项问题并补齐：固定event-loop单步不足以保证中间件已传递断连，改为事件ready；测试fixture缺少正常GET初始http.request，且上游异常的500断言与FastAPI现有行为不符，已按真实协议修正。补接收异常不假装499测试，当前相关95项通过。
+
+第一版直接回收worker：慢源TCP合成对照2014→62ms，但快速150ms源＋500ms冷启动场景从203→614ms，说明销毁暖连接可能反向增加延迟。已保存全部样本，后续改进为按请求协作取消，不以慢源样本外推整站提速；见后续协作取消记录。
+
+
+
+后续协作取消已完成并部署：正常取消保留同一worker与共享连接，250ms无可信确认才强制回收。最终相关110项、全量794项通过（23项既有lxml警告）；真实匿名取消／后继股票与服务重载已验收。完整控制样本、失效兜底和费用见[最终记录](REFERENCE_COOPERATIVE_CANCEL_20261020.md)。

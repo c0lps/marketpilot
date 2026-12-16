@@ -1,0 +1,20 @@
+/* Cross-day pending-charge diagnostics inside the shared budget panel.
+   The table stays inside a horizontal scroller so a long local request id or a
+   long Chinese reason wraps inside its cell instead of widening the page. */
+.llm-budget .llm-budget-pending{margin:14px 0}
+.llm-budget .llm-budget-pending h3{font-size:12px;font-weight:500;color:#c2d2e0;margin:0 0 8px}
+.llm-budget .llm-budget-review-note{border-left:2px solid #7d6f45;padding-left:8px}
+.llm-budget .llm-budget-pending-scroll{max-width:100%;overflow:auto}
+.llm-budget .llm-budget-pending-table{min-width:920px;table-layout:auto}
+.llm-budget .llm-budget-pending-table th,.llm-budget .llm-budget-pending-table td{text-align:left;vertical-align:top;white-space:normal}
+.llm-budget .llm-budget-id{max-width:210px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;line-height:1.6;overflow-wrap:anywhere;word-break:break-all;white-space:normal}
+.llm-budget .llm-budget-reason{min-width:150px;max-width:230px;line-height:1.65;white-space:normal}
+@media(max-width:700px){
+ .llm-budget .llm-budget-pending-table{min-width:920px}
+ .llm-budget .llm-budget-pending-table th,.llm-budget .llm-budget-pending-table td{padding:7px 6px}
+ .llm-budget .llm-budget-id{min-width:140px;max-width:140px;font-size:9px}
+ .llm-budget .llm-budget-pending-table th:nth-child(2),.llm-budget .llm-budget-pending-table td:nth-child(2){min-width:150px}
+ .llm-budget .llm-budget-reason{min-width:120px;max-width:170px}
+}
+
+.llm-budget .desk-metrics button{font:inherit;color:inherit;background:transparent;border:0;padding:0;text-align:left;cursor:copy;display:grid;gap:2px}

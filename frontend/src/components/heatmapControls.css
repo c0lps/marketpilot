@@ -1,0 +1,29 @@
+/* HeatmapDesk 图内交互的局部样式：面包屑、图内设置、图例与成分明细。
+   只使用 heatmap-controls- / heatmap-stage 前缀，不覆盖全局 heatmap-controls
+   与 industry-treemap 尺寸；图内设置参与文档流，不覆盖画布。 */
+.heatmap-stage{position:relative;min-width:0}
+.heatmap-stage-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;min-width:0}
+.heatmap-controls-crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;font-size:11px}
+.heatmap-controls-crumbs button{font-size:11px;color:#9bd9c0;border:1px solid #2d443f;border-radius:4px;padding:5px 9px;max-width:100%;overflow-wrap:anywhere;min-width:0}
+.heatmap-controls-crumbs button[aria-current="page"]{color:#dde5ee;border-color:#4c6072}
+.heatmap-controls-crumbs>span{color:#6e8299;max-width:100%;overflow-wrap:anywhere}
+.heatmap-controls-toggle{font-size:11px;color:#9bd9c0;border:1px solid #33505f;border-radius:5px;padding:6px 10px;flex-shrink:0}
+.heatmap-controls-toggle[aria-expanded="true"]{background:#1b3330;border-color:#66b49a}
+.heatmap-controls-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;border:1px solid #2a3b4b;background:#101b26;border-radius:6px;padding:12px;margin-bottom:10px;max-width:100%;min-width:0}
+.heatmap-controls-panel label{display:flex;flex-direction:column;gap:6px;font-size:11px;color:#8da4bc;min-width:0}
+.heatmap-controls-panel select,.heatmap-controls-panel input{width:100%;min-width:0;max-width:100%;font-size:11px;padding:7px}
+.heatmap-controls-membership{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;grid-column:1/-1}
+.heatmap-controls-membership button{font-size:11px;border:1px solid #314254;border-radius:5px;padding:6px 9px;color:#9bd9c0}
+.heatmap-controls-membership label{width:100%}
+.heatmap-controls-note{grid-column:1/-1;font-size:11px;color:#7f93a9;line-height:1.7;margin:0;overflow-wrap:anywhere}
+.heatmap-stage-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:11px;color:#8aa1ba;margin-bottom:4px;min-width:0}
+.heatmap-stage-legend .sector-color-key{margin:0;flex-wrap:wrap;min-width:0}
+.heatmap-stage-status{font-size:11px;color:#7f93a9;line-height:1.7;margin:6px 0 0;overflow-wrap:anywhere}
+.heatmap-stage-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.heatmap-stage-metrics>div{background:#152130;padding:8px;border-radius:4px;min-width:0}
+.heatmap-stage-metrics small{display:block;font-size:11px;color:#8aa1ba;margin-bottom:5px}
+.heatmap-stage-metrics strong{font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.heatmap-controls-detail{margin-top:14px;border-top:1px solid #253144;padding-top:10px;min-width:0}
+.heatmap-controls-detail-toggle{font-size:11px;color:#9bd9c0;padding:6px 0;text-align:left;max-width:100%;overflow-wrap:anywhere}
+.heatmap-controls-detail-body{min-width:0}
+@media(max-width:480px){.heatmap-controls-panel{grid-template-columns:1fr}.heatmap-stage-metrics{grid-template-columns:1fr}.heatmap-controls-crumbs{width:100%}}

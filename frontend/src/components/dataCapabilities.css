@@ -1,0 +1,42 @@
+/* 数据能力与权限：可折叠目录。沿用现有面板配色，单一强调色，窄屏单列。
+   字号下限：正文 13px，次级/键名/徽标 12px，卡片标题 14px（12/13/14 三档）。 */
+.data-capabilities{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.dc-toggle{align-self:flex-start;font-size:12px;color:#a9bccb;padding:4px 0}
+.dc-toggle:hover{color:#9fe2ca}
+.dc-panel{display:flex;flex-direction:column;gap:12px}
+.dc-limits{font-size:13px;line-height:1.9;color:#8b9fb4;margin:0}
+.dc-note{font-size:13px;line-height:1.9;color:#84c3ac;margin:0}
+.dc-error{font-size:13px;color:#e5babf;background:#35272a;border:1px solid #674146;border-radius:6px;padding:10px 12px;margin:0}
+.dc-muted{font-size:12px;color:#778a9f}
+.dc-filters{display:grid;grid-template-columns:auto minmax(140px,220px) auto minmax(160px,260px);gap:8px 10px;align-items:center}
+.dc-filters label{font-size:12px;color:#8fa3b8}
+.dc-filters select{width:100%;padding:6px 8px;font-size:12px}
+.dc-records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dc-record{border:1px solid #233043;background:#0f1620;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.dc-record-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.dc-record-head h3{font-size:14px;font-weight:550;margin:0;overflow-wrap:anywhere}
+.dc-record-head small{display:block;font-size:12px;color:#6e8299;margin-top:5px;overflow-wrap:anywhere}
+.dc-badge{font-size:12px;padding:4px 7px;border-radius:4px;background:#263447;color:#a2b4c8;white-space:nowrap}
+.dc-badge.dc-evidence-implemented{background:#1c3b30;color:#8cdfbd}
+.dc-badge.dc-evidence-partial{background:#3c3324;color:#edc882}
+.dc-badge.dc-evidence-not_verified{background:#35272a;color:#e5babf}
+.dc-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.dc-facts>div{min-width:0}
+.dc-facts dt{font-size:12px;color:#7d93a9;margin-bottom:5px}
+.dc-facts dd{font-size:13px;color:#b7c6d5;margin:0;line-height:1.8;overflow-wrap:anywhere}
+.dc-facts dd small{display:block;font-size:12px;color:#7c92a9;margin-top:5px;line-height:1.8}
+.dc-block{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #1d2937;padding-top:10px}
+.dc-block-title{width:100%;font-size:12px;color:#7d93a9;margin-bottom:2px}
+.dc-config{font-size:12px;color:#9fb3c6;background:#152232;border:1px solid #27384c;border-radius:4px;padding:5px 7px;overflow-wrap:anywhere}
+.dc-config-note{width:100%;font-size:13px;color:#93a7bb;line-height:1.8;margin:4px 0 0}
+.dc-permission-note{width:100%;font-size:13px;color:#8698ac;line-height:1.8;margin:4px 0 0}
+.dc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;width:100%}
+.dc-list li{font-size:13px;color:#a8b8c8;line-height:1.8;overflow-wrap:anywhere}
+.dc-list li::before{content:'· ';color:#6fa99b}
+@media(max-width:900px){.dc-records{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.dc-filters{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .data-capabilities{padding:0}
+ .dc-facts{grid-template-columns:minmax(0,1fr)}
+ .dc-record{padding:12px}
+}

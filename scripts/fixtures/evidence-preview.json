@@ -1,0 +1,126 @@
+{
+  "ticker": "TSLA",
+  "read_only": true,
+  "llm_calls": false,
+  "task_started": false,
+  "requested_event_ids": [],
+  "selected_event_ids": [
+    "36cbf87a0b0b8c8abcea5165",
+    "33329da10e139ec25e36eb5d",
+    "7a7544dedb86f17371c91aba",
+    "bf1650d62fe89075eee58264"
+  ],
+  "previewed_at": "2026-10-21T07:04:14.746331+00:00",
+  "selection_mode": "latest_6",
+  "limits": {
+    "max_events": 6,
+    "max_documents": 2,
+    "cache_may_update": true
+  },
+  "checks": [
+    {
+      "event_id": "36cbf87a0b0b8c8abcea5165",
+      "title": "Synthetic public user excerpt",
+      "url": "https://x.com/i/status/12345",
+      "source": "用户提供的 X 帖文摘录",
+      "source_id": "material:x:TSLA",
+      "source_primary": false,
+      "user_material": true,
+      "content_hash": "2dc4133c5f83cf9343842ee79b3649496a77c9001a1d968bebd77c2d655a3cce",
+      "published_at": null,
+      "time_precision": "unknown",
+      "first_seen_at": "2026-10-21T07:04:14.743256+00:00",
+      "verification": "用户摘录 · 待核实",
+      "matched_scope": "company",
+      "excerpt": "Synthetic public post about Tesla revenue. Unverified opinion, used only in the UI test fixture.",
+      "status": "available",
+      "document": {
+        "event_id": "36cbf87a0b0b8c8abcea5165",
+        "url": "https://x.com/i/status/12345",
+        "title": "Synthetic public user excerpt",
+        "retrieved_at": "2026-10-21T07:04:14.743279+00:00",
+        "origin": "user_excerpt",
+        "input_content_hash": "2dc4133c5f83cf9343842ee79b3649496a77c9001a1d968bebd77c2d655a3cce",
+        "text_sha256": "2dc4133c5f83cf9343842ee79b3649496a77c9001a1d968bebd77c2d655a3cce",
+        "scope": "用户提供的 X 帖文摘录：待核实的社交说法/观点；发布者身份尚未独立核验，不能当作已核实的发行人事实",
+        "passages": "Synthetic public post about Tesla revenue. Unverified opinion, used only in the UI test fixture."
+      }
+    },
+    {
+      "event_id": "33329da10e139ec25e36eb5d",
+      "title": "Tesla synthetic material 1",
+      "url": "https://ir.tesla.com/press/synthetic-1.pdf",
+      "source": "Synthetic source",
+      "source_id": "fixture1",
+      "source_primary": true,
+      "user_material": false,
+      "content_hash": "75a36905a99442fecd15e04c3966c1d6009566f3f52f2384063f8e341259083c",
+      "published_at": "2026-10-21T07:03:14.740341+00:00",
+      "time_precision": "timestamp",
+      "first_seen_at": "2026-10-21T07:04:14.740864+00:00",
+      "verification": "原始公告",
+      "matched_scope": "company",
+      "excerpt": "Synthetic public summary",
+      "status": "unavailable",
+      "document": {
+        "event_id": "33329da10e139ec25e36eb5d",
+        "url": "https://ir.tesla.com/press/synthetic-1.pdf",
+        "status": "unavailable",
+        "reason": "DocumentError",
+        "code": "unsupported_pdf",
+        "message": "暂不支持 PDF 正文自动提取，可粘贴公开摘录",
+        "document_code": "unsupported_pdf",
+        "passages": ""
+      }
+    },
+    {
+      "event_id": "7a7544dedb86f17371c91aba",
+      "title": "Tesla synthetic material 2",
+      "url": "https://ir.tesla.com/press/synthetic-2.pdf",
+      "source": "Synthetic source",
+      "source_id": "fixture2",
+      "source_primary": true,
+      "user_material": false,
+      "content_hash": "76291ff25233ac479f3546602824ebca1a3c3f73158fe05c84955c8f7029608c",
+      "published_at": "2026-10-21T07:02:14.740341+00:00",
+      "time_precision": "timestamp",
+      "first_seen_at": "2026-10-21T07:04:14.742330+00:00",
+      "verification": "原始公告",
+      "matched_scope": "company",
+      "excerpt": "Synthetic public summary",
+      "status": "not_checked_limit",
+      "document": null
+    },
+    {
+      "event_id": "bf1650d62fe89075eee58264",
+      "title": "Tesla synthetic material 3",
+      "url": "https://example.com/public-news",
+      "source": "Synthetic source",
+      "source_id": "fixture3",
+      "source_primary": false,
+      "user_material": false,
+      "content_hash": "688bc744d1fd1d7233f83203c73528e5c9c12ee89e0a72c1d566b1e52dbca0b3",
+      "published_at": "2026-10-21T07:01:14.740341+00:00",
+      "time_precision": "timestamp",
+      "first_seen_at": "2026-10-21T07:04:14.742772+00:00",
+      "verification": "媒体线索 · 待核实",
+      "matched_scope": "company",
+      "excerpt": "Synthetic public summary",
+      "status": "headline_only",
+      "document": null
+    }
+  ],
+  "coverage": {
+    "events": 4,
+    "available_documents": 1,
+    "unavailable_documents": 1,
+    "not_checked_events": 2
+  },
+  "limitations": [
+    "可靠的发布前共识预期未接入；不得补造实际值/预期差",
+    "PDF与电话会全文覆盖取决于实际取得材料",
+    "已支持手工摘录的 X/Reddit 公开帖文（用户提供文本，仍待核实）；连续自动抓取、作者与互动数据未接入",
+    "Bloomberg 仍未接入",
+    "仅确认片段是否可读，不构成事实核验、完整财报覆盖或模型判断。可能更新原文缓存，不创建研究任务或更改模型预算。"
+  ]
+}

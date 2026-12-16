@@ -1,0 +1,15 @@
+/* Single-colour diagnostic block: hierarchy via size and spacing only. */
+.storage-status{margin-top:8px}
+.storage-status summary{display:flex;align-items:center;gap:6px;cursor:pointer}
+.storage-status .storage-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.storage-status .storage-metrics>div{border:1px solid rgba(128,148,170,.22);border-radius:8px;padding:8px 10px}
+.storage-status .storage-metrics small{display:block;font-size:11px;opacity:.7}
+.storage-status .storage-metrics strong{display:block;font-size:16px;font-weight:600;margin-top:2px}
+.storage-status .storage-warnings{list-style:none;margin:8px 0;padding:0}
+.storage-status .storage-warnings li{display:flex;align-items:flex-start;gap:6px;font-size:12px;opacity:.85;padding:3px 0}
+.storage-status .storage-alert{font-size:12px;border-left:2px solid currentColor;padding:4px 8px;margin:8px 0;opacity:.85}
+.storage-status .storage-groups{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+.storage-status .storage-groups th,.storage-status .storage-groups td{text-align:left;padding:4px 6px;border-bottom:1px solid rgba(128,148,170,.18)}
+.storage-status .storage-groups th{font-weight:500;opacity:.7}
+.storage-status .storage-groups caption{caption-side:bottom;text-align:left;font-size:11px;opacity:.65;padding-top:4px}
+.storage-status .source-note{font-size:12px;opacity:.72;margin:6px 0}

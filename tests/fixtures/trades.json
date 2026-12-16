@@ -1,0 +1,1 @@
+{"description":"Synthetic deterministic fixture, never live market data","quotes":[{"time":1,"bid":99,"ask":101},{"time":2,"bid":99,"ask":101}],"trades":[{"time":1,"price":101,"size":10},{"time":2,"price":100,"size":100},{"time":3,"price":99,"size":3000},{"time":4,"price":99,"size":10},{"time":5,"price":100,"size":58.6}],"expected_directions":[1,-1,-1,-1,1]}

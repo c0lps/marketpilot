@@ -1,0 +1,248 @@
+/* 日历可读布局：局部样式，仅 calendar-timeline- / calendar-tools 前缀，不改全局。 */
+.calendar-tools {
+ margin: 10px 0 12px;
+ border: 1px solid #314254;
+ border-radius: 8px;
+ padding: 8px 10px;
+ background: #101a23;
+}
+
+.calendar-tools > summary {
+ cursor: pointer;
+ font-size: 13px;
+ color: #d8e4ee;
+ list-style-position: inside;
+}
+
+.calendar-tools > summary .calendar-tools-hint {
+ margin-left: 8px;
+ font-size: 12px;
+ color: #a9bccb;
+}
+
+/* 关闭时确保内容不可见，不依赖浏览器默认行为。 */
+.calendar-tools:not([open]) > *:not(summary) {
+ display: none;
+}
+
+.calendar-tools .workstation-controls {
+ margin: 10px 0 0;
+}
+
+.calendar-timeline {
+ margin: 12px 0;
+ container-type: inline-size;
+}
+
+.calendar-timeline-caption {
+ margin: 0 0 10px;
+ font-size: 12px;
+ color: #a9bccb;
+}
+
+.calendar-timeline-groups {
+ display: grid;
+ gap: 14px;
+}
+
+.calendar-timeline-group {
+ display: grid;
+ gap: 6px;
+}
+
+.calendar-timeline-day {
+ margin: 0;
+ font-size: 13px;
+ font-weight: 600;
+ color: #d8e4ee;
+ padding-bottom: 4px;
+ border-bottom: 1px solid #314254;
+}
+
+.calendar-timeline-rows {
+ display: grid;
+ gap: 6px;
+ margin: 0;
+ padding: 0;
+ list-style: none;
+}
+
+.calendar-timeline-item {
+ margin: 0;
+}
+
+/* 每条整行是一个按钮；横向四段，窄屏改为两段换行，绝不逐字竖排。 */
+.calendar-timeline-row {
+ display: grid;
+ grid-template-columns: 96px minmax(0, 1fr) auto minmax(190px, auto);
+ gap: 6px 12px;
+ align-items: start;
+ width: 100%;
+ padding: 8px 10px;
+ border: 1px solid #314254;
+ border-radius: 6px;
+ background: #0f1922;
+ color: inherit;
+ text-align: left;
+ font: inherit;
+ line-height: 1.5;
+ overflow-wrap: anywhere;
+}
+
+.calendar-timeline-row:hover,
+.calendar-timeline-row:focus-visible {
+ border-color: #48635b;
+ background: #14212b;
+}
+
+.calendar-timeline-when {
+ display: flex;
+ flex-direction: column;
+ gap: 2px;
+ font-variant-numeric: tabular-nums;
+}
+
+.calendar-timeline-clock {
+ font-size: 13px;
+ color: #d8e4ee;
+}
+
+.calendar-timeline-precision {
+ font-size: 11px;
+ color: #a9bccb;
+}
+
+.calendar-timeline-main {
+ display: flex;
+ flex-direction: column;
+ gap: 2px;
+ min-width: 0;
+}
+
+.calendar-timeline-title {
+ font-size: 13px;
+ font-weight: 600;
+ overflow-wrap: anywhere;
+}
+
+.calendar-timeline-scope {
+ font-size: 11px;
+ color: #a9bccb;
+}
+
+.calendar-timeline-state {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 4px;
+ justify-content: flex-start;
+}
+
+.calendar-timeline-chip {
+ display: inline-block;
+ padding: 1px 6px;
+ border: 1px solid #314254;
+ border-radius: 999px;
+ font-size: 11px;
+ line-height: 1.6;
+ color: #a9bccb;
+ white-space: nowrap;
+}
+
+.calendar-timeline-chip.is-actual {
+ color: #d8e4ee;
+ border-color: #48635b;
+}
+
+.calendar-timeline-chip.is-due,
+.calendar-timeline-chip.is-unknown {
+ color: #e0c58f;
+ border-color: #6b5a33;
+}
+
+.calendar-timeline-chip.is-scheduled {
+ color: #a9bccb;
+}
+
+.calendar-timeline-values {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 2px 10px;
+ min-width: 0;
+ font-variant-numeric: tabular-nums;
+}
+
+.calendar-timeline-metric {
+ display: inline-flex;
+ gap: 4px;
+ font-size: 12px;
+ color: #d8e4ee;
+ white-space: nowrap;
+}
+
+.calendar-timeline-metric small {
+ font-size: 11px;
+ color: #a9bccb;
+}
+
+.calendar-timeline-gap {
+ font-size: 11px;
+ color: #a9bccb;
+ align-self: center;
+}
+
+.calendar-timeline-empty,
+.calendar-timeline-note {
+ margin: 8px 0;
+ font-size: 12px;
+ color: #a9bccb;
+}
+
+.calendar-timeline-more,
+.calendar-timeline-history {
+ margin: 12px 0 0;
+}
+
+.calendar-timeline-more:not([open]) > :not(summary),
+.calendar-timeline-history:not([open]) > :not(summary) {
+ display: none !important;
+}
+
+.calendar-timeline-more > summary,
+.calendar-timeline-history > summary {
+ cursor: pointer;
+ font-size: 13px;
+ color: #d8e4ee;
+}
+
+/* 手机：时间与状态一行，标题独占一行，数值横向换行不逐字竖排。 */
+@container (max-width: 720px) {
+ .calendar-timeline-row {
+  grid-template-columns: 88px minmax(0, 1fr);
+  padding: 8px;
+ }
+
+ .calendar-timeline-state {
+  grid-column: 1 / -1;
+ }
+
+ .calendar-timeline-values {
+  grid-column: 1 / -1;
+  gap: 2px 12px;
+ }
+
+ .calendar-timeline-chip {
+  white-space: normal;
+ }
+}
+
+@container (max-width: 420px) {
+ .calendar-timeline-row {
+  grid-template-columns: minmax(0, 1fr);
+ }
+
+ .calendar-timeline-when {
+  flex-direction: row;
+  gap: 8px;
+  align-items: baseline;
+ }
+}

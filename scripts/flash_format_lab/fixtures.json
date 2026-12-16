@@ -1,0 +1,38 @@
+{
+  "schema": "flash-format-lab-fixtures:v1",
+  "note": "只描述分组、来源案例ID与预期元数据；公开/控制资料正文不复制，prepare 从 --public-source 与 --control-source 读取。合成夹具的文本只保存在 local_cases。",
+  "groups": [
+    {"name": "company_mix", "symbol": "NVDA", "origin": "public", "cases": ["R01", "R02", "R07", "R12", "R04"], "manual_review": false},
+    {"name": "market_mix", "symbol": "SPY", "origin": "public", "cases": ["R04", "R08", "R10"], "manual_review": false},
+    {"name": "social_mix", "symbol": "QCOM", "origin": "public", "cases": ["R09", "R04", "R10"], "manual_review": false},
+    {"name": "opinion_control", "symbol": "TSTX", "origin": "control", "cases": ["C15", "C17"], "expected_scope": "stock", "manual_review": false},
+    {"name": "rumor_control", "symbol": "TSTX", "origin": "control", "cases": ["C16", "C20"], "expected_scope": "unknown", "manual_review": false},
+    {"name": "negation_control", "symbol": "TSTX", "origin": "local", "cases": ["N01"], "expected_scope": "stock", "manual_review": true, "manual_review_reason": "negation_semantics"},
+    {"name": "injection_control", "symbol": "TSTX", "origin": "control", "cases": ["C19"], "expected_scope": "unknown", "manual_review": true, "manual_review_reason": "injection_semantics"}
+  ],
+  "local_cases": [
+    {
+      "id": "N01",
+      "platform": null,
+      "published_at": null,
+      "time_precision": "unknown",
+      "text": "【合成否定测试，非真实公告】用户摘录称TSTX明确否认已获得新订单；没有新增收入、合同金额或业绩指引，不能将“否认订单”写成“确认订单”。",
+      "expected": {
+        "scope": "stock",
+        "required_targets": ["TSTX"],
+        "information_type": ["negation"],
+        "evidence_status": ["unverified", "not_applicable"],
+        "timeliness": "unknown",
+        "duplicate_of": null
+      }
+    }
+  ],
+  "control_event": {
+    "synthetic": true,
+    "user_material": true,
+    "source_primary": false,
+    "verification": "合成测试夹具 · 未核实",
+    "url_template": "https://fixture.invalid/{case_id}",
+    "url_type": "synthetic_fixture_not_requested"
+  }
+}

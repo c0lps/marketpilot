@@ -1,0 +1,11 @@
+import {FormInput} from './../lib/FormFields';
+import {SOFT_SHIFT_COPY_TITLE_PLAIN} from './SoftPathExits';
+import {useState} from 'react';
+import {api} from '../lib/api';
+import PathCtas from './PathCtas';
+export default function SubscriptionTools({symbol,onDraft}:{symbol:string;onDraft:(sources:any[])=>number}){
+ const [url,setUrl]=useState(''),[preview,setPreview]=useState<any>(null),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
+ async function test(){setBusy(true);try{setPreview(await api('/subscriptions/preview',{url}));setNotice('仅预览，尚未保存')}catch(e:any){setNotice(e.message)}finally{setBusy(false)}}
+ async function file(file?:File){if(!file)return;try{const r=await api('/subscriptions/opml',{text:await file.text(),symbol});const added=onDraft(r.sources);setNotice(`已加入草稿 ${added} 个，拒绝 ${r.rejected.length} 个；保存监测设置后生效`)}catch(e:any){setNotice(e.message)}}
+ return <fieldset><legend>订阅测试与导入</legend><label>RSS／Atom 链接<FormInput aria-label="订阅测试链接" value={url} onChange={e=>setUrl(e.target.value)}/></label><button type="button" title="预览订阅源（不保存）" disabled={busy||!url} onClick={test}>预览订阅</button><label>导入 OPML<FormInput aria-label="导入 OPML" type="file" accept=".opml,.xml" onChange={e=>file(e.target.files?.[0])}/></label>{notice&&<p role="status">{notice}{' '} <PathCtas hideChart chartPrimary="overview" /></p>}{preview&&<><h4>{preview.name}</h4>{preview.items.map((e:any,i:number)=><p key={i} title={SOFT_SHIFT_COPY_TITLE_PLAIN} role="button" tabIndex={0} onClick={async(ev)=>{if(!ev.shiftKey)return;try{await navigator.clipboard.writeText(`${e.title} · ${e.published||'源时间未提供'}`)}catch{}}} onKeyDown={async(ev)=>{if(ev.key==='Enter'&&ev.shiftKey){try{await navigator.clipboard.writeText(`${e.title} · ${e.published||'源时间未提供'}`)}catch{}}}}>{e.title} · {e.published||'源时间未提供'}</p>)}<button type="button" onClick={()=>{const added=onDraft([{id:'rss-'+crypto.randomUUID().slice(0,8),name:preview.name,url,kind:'rss',scope:symbol,interval:300,enabled:true}]);setNotice(added?'已加入草稿，保存后生效':'此来源已存在或来源数量达到上限')}}>加入来源草稿</button></>}<p className="source-note">来源目录：Fed、BLS、Tesla IR、BBC 和现有 Yahoo/Google；仅允许已列出的公开域名，保留限流与访问限制。 <PathCtas hideChart chartPrimary="overview" /></p></fieldset>
+}

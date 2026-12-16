@@ -1,0 +1,151 @@
+/* 标题说明悬浮提示：独立局部样式，不复用/不覆盖全局面板与表单。 */
+.info-hint {
+ position: relative;
+ display: inline-flex;
+ align-items: center;
+ margin-left: 8px;
+ vertical-align: middle;
+ max-width: 100%;
+}
+
+/* 醒目但不抢标题：小圆按钮，单色文字，靠描边强调。 */
+.info-hint-trigger {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ width: 24px;
+ height: 24px;
+ padding: 0;
+ border: 1px solid rgba(255, 255, 255, 0.28);
+ border-radius: 50%;
+ background: transparent;
+ color: inherit;
+ opacity: 0.75;
+ font-size: 12px;
+ line-height: 1;
+ cursor: pointer;
+}
+
+.info-hint-trigger:hover,
+.info-hint-trigger:focus-visible,
+.info-hint-trigger[aria-expanded="true"] {
+ opacity: 1;
+ border-color: rgba(255, 255, 255, 0.62);
+}
+
+/* 来源状态异常：只用图标颜色和 aria-label 提醒，不占正文。 */
+.info-hint-trigger.is-warning {
+ color: #f0b45c;
+ border-color: rgba(240, 180, 92, 0.72);
+ opacity: 0.95;
+}
+
+/* 定位容器带 6px 透明上内边距：气泡与图标首尾相接，鼠标可直接移入。 */
+.info-hint-panel {
+ position: absolute;
+ top: 100%;
+ right: 0;
+ z-index: 60;
+ width: min(320px, calc(100vw - 24px));
+ padding-top: 6px;
+ background: transparent;
+}
+
+/* 显式兜底：任何局部 display 规则都不能让关闭状态的气泡露出来。 */
+.info-hint-panel[hidden] {
+ display: none !important;
+}
+
+.info-hint-panel.is-above {
+ top: auto;
+ bottom: 100%;
+ padding-top: 0;
+ padding-bottom: 6px;
+}
+
+.info-hint-body {
+ display: block;
+ max-height: min(60vh, 340px);
+ overflow: auto;
+ overscroll-behavior: contain;
+ padding: 10px 12px;
+ border: 1px solid rgba(255, 255, 255, 0.16);
+ border-radius: 8px;
+ background: var(--panel, #1b1e24);
+ box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+ color: var(--text, #e8e8e8);
+ font-size: 12px;
+ line-height: 1.65;
+ text-align: left;
+ white-space: normal;
+ overflow-wrap: anywhere;
+}
+
+.info-hint-body > * {
+ margin: 0;
+}
+
+.info-hint-body > * + * {
+ margin-top: 6px;
+}
+
+/* 正文里的标题/问题/问题清单在气泡内改为纵向阅读，层级靠字号和留白。 */
+.info-hint-body .stock-understanding-question {
+ font-size: 13px;
+ opacity: 1;
+}
+
+.info-hint-body .stock-understanding-small {
+ font-size: 12px;
+ opacity: 0.82;
+}
+
+.info-hint-body .stock-understanding-asks {
+ display: block;
+ list-style: decimal;
+ padding-left: 18px;
+ font-size: 12px;
+ line-height: 1.65;
+ opacity: 1;
+}
+
+.info-hint-body .stock-understanding-asks li {
+ margin: 0;
+}
+
+/* 标题与提示按钮是相邻元素，主标题本身仍只有标题。 */
+.info-hint-heading {
+ display: flex;
+ align-items: center;
+ flex-wrap: wrap;
+ min-width: 0;
+}
+
+.info-hint-heading > :first-child {
+ margin: 0;
+}
+
+/* 手机窄屏：改成左右各 12px 的固定阅读层，避免绝对浮层越出屏幕。 */
+@media (max-width: 480px) {
+ .info-hint-trigger {
+  width: 28px;
+  height: 28px;
+ }
+ .info-hint-panel,
+ .info-hint-panel.is-above {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 16px;
+  top: auto;
+  width: auto;
+  padding-top: 0;
+  padding-bottom: 0;
+  z-index: 90;
+ }
+
+ .info-hint-body {
+  max-height: 60vh;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+ }
+}

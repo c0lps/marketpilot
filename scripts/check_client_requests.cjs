@@ -1,0 +1,48 @@
+// Deterministic tests for API budgets, shared GET polling and cancellation.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const ts=require('../frontend/node_modules/typescript');
+const code=ts.transpileModule(fs.readFileSync('frontend/src/lib/api.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const cleanup=[],timers=new Map(),states=[];let count=0,next=0,resolve;
+const visibility=new Map(),document={hidden:false,addEventListener(name,fn){visibility.set(name,fn)}};
+const React={useState(v){const index=states.push(v)-1;return [v,value=>states[index]=value]},useEffect(fn){cleanup.push(fn())}};
+const context={document,exports:{},require(name){assert.equal(name,'react');return React},AbortController,DOMException,queueMicrotask,Date,Intl,Map,Set,Math,Number,Promise,setInterval(fn,ms){const id=++next;timers.set(id,{fn,ms,interval:true});return id},clearInterval(id){timers.delete(id)},setTimeout(fn,ms){const id=++next;timers.set(id,{fn,ms});return id},clearTimeout(id){timers.delete(id)},fetch(url,options){count++;return new Promise((done,reject)=>{resolve=done;options.signal.addEventListener('abort',()=>reject(new DOMException('aborted','AbortError')),{once:true})})}};
+vm.runInNewContext(code,context);const api=context.exports;
+async function tick(){for(let i=0;i<8;i++)await Promise.resolve()}
+(async()=>{
+ assert.equal(api.requestBudget('/flow/NVDA'),55000);assert.equal(api.requestBudget('/options/NVDA'),40000);
+ api.useApi('/quote/NVDA',15000);api.useApi('/quote/NVDA',15000);assert.equal(count,1);
+ resolve({ok:true,json:async()=>({price:233.95})});await tick();assert.equal(states[0].data.price,233.95);assert.equal(states[1].data.price,233.95);
+ const poll=[...timers.entries()].find(([,timer])=>timer.ms===15000);timers.delete(poll[0]);poll[1].fn();assert.equal(count,2);
+ cleanup[0]();await tick();assert.equal(states[1].data.price,233.95);cleanup[1]();await tick();assert.equal(timers.size,0);
+ const timeout=api.api('/quote/test',undefined,'GET',{timeout:1});const timer=[...timers.values()].find(t=>t.ms===1);timer.fn();await assert.rejects(timeout,/请求超时/);
+ await tick();
+ const initialCount=count;
+ api.useApi('/options/NVDA?view=chain',90000);
+ api.refreshApiPrefix('/options/NVDA?');assert.equal(count,initialCount+1);
+ resolve({ok:true,json:async()=>({version:1})});await tick();
+ const queued=[...timers.entries()].find(([,t])=>t.ms===0);assert.ok(queued);timers.delete(queued[0]);queued[1].fn();assert.equal(count,initialCount+2);
+ resolve({ok:true,json:async()=>({version:2})});await tick();
+ api.refreshApiPrefix('/options/NVDA?');assert.equal(count,initialCount+3);
+ resolve({ok:true,json:async()=>({version:3})});await tick();
+ const clock=Date.now();assert.equal(api.quoteTransport({_received_at:clock},true,clock+44000),'streaming');assert.equal(api.quoteTransport({_received_at:clock},true,clock+46000),'quiet');assert.equal(api.quoteTransport({},true,clock),'quiet');assert.equal(api.quoteTransport({},false,clock),'disconnected');
+ const beforeQuote=count;
+ api.useQuote('LIVE',{LIVE:{_received_at:Date.now(),retrieved_at:new Date().toISOString()}},true);assert.equal(count,beforeQuote);
+ const quiet=api.useQuote('QUIET',{QUIET:{_received_at:Date.now()-46000,retrieved_at:new Date().toISOString()}},true);
+ assert.equal(count,beforeQuote+1);assert.equal(quiet.transport,'quiet');assert.match(quiet.notice,/HTTP/);
+ cleanup.slice(2).forEach(fn=>fn?.());await tick();assert.equal(timers.size,0);
+ const beforeHidden=count;
+ document.hidden=true;visibility.get('visibilitychange')();
+ api.useApi('/hidden-view',15000);api.refreshApiPrefix('/hidden-view');
+ assert.equal(count,beforeHidden,'hidden mounts and forced refresh must not fetch');assert.equal(timers.size,0);
+ document.hidden=false;visibility.get('visibilitychange')();assert.equal(count,beforeHidden+1,'visible resume fetches once');
+ resolve({ok:true,json:async()=>({visible:true})});await tick();
+ cleanup.at(-1)();await tick();assert.equal(timers.size,0);
+ const beforeRace=count;
+ api.useApi('/visibility-race',15000);assert.equal(count,beforeRace+1);
+ document.hidden=true;visibility.get('visibilitychange')();
+ document.hidden=false;visibility.get('visibilitychange')();await tick();
+ const immediate=[...timers.entries()].find(([,t])=>t.ms===0);assert.ok(immediate,'visible recovery must not wait a full poll period when aborted request settles later');
+ timers.delete(immediate[0]);immediate[1].fn();assert.equal(count,beforeRace+2,'resume creates exactly one replacement request');
+ resolve({ok:true,json:async()=>({resumed:true})});await tick();cleanup.at(-1)();await tick();assert.equal(timers.size,0);
+ console.log('PASS: fast hide/show recovers immediately without overlap; hidden mount/forced refresh suppression and single visible resume; route budgets, single shared poll, no overlapping fetch, last-subscriber cancellation, timeout message, queued refresh without overlap, per-stock silent feed fallback');
+})().catch(error=>{console.error(error);process.exitCode=1});

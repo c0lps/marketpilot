@@ -1,0 +1,83 @@
+{
+  "schema_version": "financial-reference-v1",
+  "description": "Single fixed contract shared by financials_worker.mjs (Node) and backend/marketpilot/adapters/financial_reference.py (Python). Amounts only: no ratios, no DCF, no derived formulas.",
+  "periods": ["fy", "fq"],
+  "period_kinds": ["FY", "FQ"],
+  "label_field_template": "fiscal_period_{period}_h",
+  "anchor_field_template": "fiscal_period_end_{period}_h",
+  "metric_field_template": "{stem}_{period}_h",
+  "quote_fields": [
+    "pro_name",
+    "listed_exchange",
+    "type",
+    "typespecs",
+    "description",
+    "fundamental_currency_code",
+    "currency_code"
+  ],
+  "metrics": [
+    {
+      "id": "total_revenue",
+      "stem": "total_revenue",
+      "label": "营业收入",
+      "statement": "income",
+      "kind": "duration"
+    },
+    {
+      "id": "net_income",
+      "stem": "net_income",
+      "label": "净利润",
+      "statement": "income",
+      "kind": "duration"
+    },
+    {
+      "id": "cash_f_operating_activities",
+      "stem": "cash_f_operating_activities",
+      "label": "经营现金流",
+      "statement": "cash_flow",
+      "kind": "duration"
+    },
+    {
+      "id": "capital_expenditures",
+      "stem": "capital_expenditures",
+      "label": "资本开支",
+      "statement": "cash_flow",
+      "kind": "duration"
+    },
+    {
+      "id": "free_cash_flow",
+      "stem": "free_cash_flow",
+      "label": "自由现金流（供应商口径）",
+      "statement": "cash_flow",
+      "kind": "duration"
+    },
+    {
+      "id": "total_assets",
+      "stem": "total_assets",
+      "label": "总资产",
+      "statement": "balance",
+      "kind": "instant"
+    },
+    {
+      "id": "total_liabilities",
+      "stem": "total_liabilities",
+      "label": "总负债",
+      "statement": "balance",
+      "kind": "instant"
+    },
+    {
+      "id": "total_debt",
+      "stem": "total_debt",
+      "label": "总债务",
+      "statement": "balance",
+      "kind": "instant"
+    },
+    {
+      "id": "cash_n_short_term_invest",
+      "stem": "cash_n_short_term_invest",
+      "label": "现金及短期投资",
+      "statement": "balance",
+      "kind": "instant"
+    }
+  ]
+}

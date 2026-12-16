@@ -1,0 +1,242 @@
+{
+  "ticker": "AAPL",
+  "read_only": true,
+  "llm_calls": false,
+  "task_started": false,
+  "cache_may_update": true,
+  "status": "ok",
+  "source": "TradingView standardized financial reference (anonymous)",
+  "retrieved_at": "2026-10-23T01:00:00+00:00",
+  "prepared_at": "2026-10-23T02:00:00+00:00",
+  "timestamp": null,
+  "source_dataset_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "selection_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "data": {
+    "ticker": "AAPL",
+    "company_symbol": "NASDAQ:AAPL",
+    "instrument_type": "stock",
+    "applicability": "financial_reference",
+    "amount_currency": "USD",
+    "quote_currency": "EUR",
+    "issuer_reporting_currency": null,
+    "fx_rate": null,
+    "fx_conversion_verified": false,
+    "source_url": "https://www.tradingview.com/symbols/NASDAQ-AAPL/financials-overview/",
+    "metrics": [
+      {
+        "id": "total_revenue",
+        "label": "营业收入",
+        "statement": "income",
+        "kind": "duration"
+      },
+      {
+        "id": "net_income",
+        "label": "净利润",
+        "statement": "income",
+        "kind": "duration"
+      },
+      {
+        "id": "cash_f_operating_activities",
+        "label": "经营现金流",
+        "statement": "cash_flow",
+        "kind": "duration"
+      },
+      {
+        "id": "capital_expenditures",
+        "label": "资本开支",
+        "statement": "cash_flow",
+        "kind": "duration"
+      },
+      {
+        "id": "free_cash_flow",
+        "label": "自由现金流（供应商口径）",
+        "statement": "cash_flow",
+        "kind": "duration"
+      },
+      {
+        "id": "total_assets",
+        "label": "总资产",
+        "statement": "balance",
+        "kind": "instant"
+      },
+      {
+        "id": "total_liabilities",
+        "label": "总负债",
+        "statement": "balance",
+        "kind": "instant"
+      },
+      {
+        "id": "total_debt",
+        "label": "总债务",
+        "statement": "balance",
+        "kind": "instant"
+      },
+      {
+        "id": "cash_n_short_term_invest",
+        "label": "现金及短期投资",
+        "statement": "balance",
+        "kind": "instant"
+      }
+    ],
+    "periods": {
+      "FY": {
+        "period_kind": "FY",
+        "rows": [
+          {
+            "provider_period_label": "2024",
+            "source_period_anchor": "2024-09-30",
+            "values": {
+              "total_revenue": 0,
+              "net_income": -1000,
+              "cash_f_operating_activities": 1002,
+              "capital_expenditures": 1003,
+              "free_cash_flow": null,
+              "total_assets": 1005,
+              "total_liabilities": 1006,
+              "total_debt": 1007,
+              "cash_n_short_term_invest": 1008
+            },
+            "reported_period_end": null,
+            "published_at": null,
+            "filed_at": null
+          },
+          {
+            "provider_period_label": "2025",
+            "source_period_anchor": "2025-09-30",
+            "values": {
+              "total_revenue": 0,
+              "net_income": -1000,
+              "cash_f_operating_activities": 2002,
+              "capital_expenditures": 2003,
+              "free_cash_flow": null,
+              "total_assets": 2005,
+              "total_liabilities": 2006,
+              "total_debt": 2007,
+              "cash_n_short_term_invest": 2008
+            },
+            "reported_period_end": null,
+            "published_at": null,
+            "filed_at": null
+          }
+        ],
+        "available": true
+      },
+      "FQ": {
+        "period_kind": "FQ",
+        "rows": [
+          {
+            "provider_period_label": "2025-Q1",
+            "source_period_anchor": "2025-03-31",
+            "values": {
+              "total_revenue": 0,
+              "net_income": -1000,
+              "cash_f_operating_activities": 1002,
+              "capital_expenditures": 1003,
+              "free_cash_flow": null,
+              "total_assets": 1005,
+              "total_liabilities": 1006,
+              "total_debt": 1007,
+              "cash_n_short_term_invest": 1008
+            },
+            "reported_period_end": null,
+            "published_at": null,
+            "filed_at": null
+          },
+          {
+            "provider_period_label": "2025-Q2",
+            "source_period_anchor": "2025-06-30",
+            "values": {
+              "total_revenue": 0,
+              "net_income": -1000,
+              "cash_f_operating_activities": 2002,
+              "capital_expenditures": 2003,
+              "free_cash_flow": null,
+              "total_assets": 2005,
+              "total_liabilities": 2006,
+              "total_debt": 2007,
+              "cash_n_short_term_invest": 2008
+            },
+            "reported_period_end": null,
+            "published_at": null,
+            "filed_at": null
+          },
+          {
+            "provider_period_label": "2025-Q3",
+            "source_period_anchor": "2025-09-30",
+            "values": {
+              "total_revenue": 0,
+              "net_income": -1000,
+              "cash_f_operating_activities": 3002,
+              "capital_expenditures": 3003,
+              "free_cash_flow": null,
+              "total_assets": 3005,
+              "total_liabilities": 3006,
+              "total_debt": 3007,
+              "cash_n_short_term_invest": 3008
+            },
+            "reported_period_end": null,
+            "published_at": null,
+            "filed_at": null
+          },
+          {
+            "provider_period_label": "2025-Q4",
+            "source_period_anchor": "2025-12-31",
+            "values": {
+              "total_revenue": 0,
+              "net_income": -1000,
+              "cash_f_operating_activities": 4002,
+              "capital_expenditures": 4003,
+              "free_cash_flow": null,
+              "total_assets": 4005,
+              "total_liabilities": 4006,
+              "total_debt": 4007,
+              "cash_n_short_term_invest": 4008
+            },
+            "reported_period_end": null,
+            "published_at": null,
+            "filed_at": null
+          }
+        ],
+        "available": true
+      }
+    },
+    "limitations": [
+      "Synthetic fixture only; not original filings."
+    ],
+    "eligibility": {
+      "point_in_time": false,
+      "valuation": false
+    },
+    "quality": {
+      "scope": "selected_rows_only",
+      "available_cells": 48,
+      "total_cells": 54,
+      "missing_cells": 6
+    }
+  },
+  "selection": {
+    "schema_version": "financial-reference-selection-v1",
+    "FY": {
+      "source_row_count": 20,
+      "selected_row_count": 2,
+      "row_limit": 2
+    },
+    "FQ": {
+      "source_row_count": 32,
+      "selected_row_count": 4,
+      "row_limit": 4
+    },
+    "metric_ids": [
+      "total_revenue",
+      "net_income",
+      "cash_f_operating_activities",
+      "capital_expenditures",
+      "free_cash_flow",
+      "total_assets",
+      "total_liabilities",
+      "total_debt",
+      "cash_n_short_term_invest"
+    ],
+    "ordering": "source ascending, tail slice, values unchanged"
+  }
+}

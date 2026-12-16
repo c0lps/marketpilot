@@ -1,0 +1,46 @@
+.fin-reference{display:flex;flex-direction:column;gap:10px;min-width:0;overflow-wrap:anywhere}
+.fin-reference-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
+.fin-reference-head h3{margin:0;font-size:15px;font-weight:600;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.fin-reference-symbol{font-size:12px;font-weight:500;opacity:.72}
+.fin-reference-head p{margin:4px 0 0;font-size:12px;line-height:1.6;opacity:.78;max-width:68ch}
+.fin-reference-badge{align-self:flex-start;padding:2px 8px;border:1px solid #76d5b4;border-radius:999px;font-size:11px;line-height:1.6;white-space:nowrap}
+.fin-reference-meta{margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;line-height:1.6;opacity:.86}
+.fin-reference-controls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.fin-reference-group{display:flex;flex-wrap:wrap;gap:6px}
+.fin-reference-group button{padding:4px 10px;font-size:12px;border:1px solid #2c3b4a;border-radius:4px;background:transparent;color:inherit;cursor:pointer}
+.fin-reference-group button.active{border-color:#76d5b4}
+.fin-reference-group button:focus-visible,.fin-reference-more:focus-visible,.fin-reference-scroll:focus-visible{outline:2px solid #76d5b4;outline-offset:1px}
+.fin-reference-facts{display:flex;flex-direction:column;gap:6px}
+.fin-reference-currencies{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px 14px;margin:0;padding:8px 10px;border:1px solid #22303f;border-radius:4px}
+.fin-reference-currencies dt{font-size:11px;opacity:.68}
+.fin-reference-currencies dd{margin:1px 0 0;font-size:13px}
+.fin-reference-note{margin:0;font-size:12px;line-height:1.6;opacity:.82}
+.fin-reference-error{margin:0;font-size:12px;line-height:1.6;color:#eb8197}
+.fin-reference-scroll{max-width:100%;overflow-x:auto;border:1px solid #22303f;border-radius:4px}
+.fin-reference-table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
+.fin-reference-table caption{caption-side:top;text-align:left;padding:6px 8px;font-size:11px;opacity:.72;white-space:normal}
+.fin-reference-table th,.fin-reference-table td{padding:6px 10px;border-bottom:1px solid #1d2a37;text-align:right}
+.fin-reference-table thead th{font-size:11px;font-weight:600;opacity:.82;position:sticky;top:0;background:#0f1722}
+.fin-reference-table tbody th{text-align:left;font-weight:600;white-space:nowrap}
+.fin-reference-table tbody tr:last-child th,.fin-reference-table tbody tr:last-child td{border-bottom:none}
+.fin-reference-anchor{text-align:left;white-space:nowrap}
+.fin-reference-anchor small{display:block;font-size:10px;opacity:.6}
+.fin-reference-amount{font-variant-numeric:tabular-nums}
+.fin-reference-more{align-self:flex-start;padding:5px 12px;font-size:12px;border:1px solid #2c3b4a;border-radius:4px;background:transparent;color:inherit;cursor:pointer}
+.fin-reference-etf{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid #22303f;border-radius:4px;font-size:12px;line-height:1.6}
+.fin-reference-etf p{margin:0}
+.fin-reference-issues{font-size:12px;line-height:1.6}
+.fin-reference-issues summary{cursor:pointer;opacity:.86}
+.fin-reference-issues ul{margin:6px 0;padding-left:18px}
+.fin-reference-issues li{margin:2px 0}
+.fin-reference-issues p{margin:0;opacity:.78}
+.fin-reference-limits{margin:0;padding-left:18px;font-size:11px;line-height:1.65;opacity:.7}
+.fin-reference-limits li{margin:2px 0}
+@media (max-width:480px){
+ .fin-reference-head{flex-direction:column}
+ .fin-reference-currencies{grid-template-columns:1fr 1fr}
+ .fin-reference-group button{padding:6px 12px}
+ .fin-reference-table th,.fin-reference-table td{padding:6px 8px}
+}
+
+.fin-reference-amount,.fin-reference-table th[scope="row"]{cursor:copy}

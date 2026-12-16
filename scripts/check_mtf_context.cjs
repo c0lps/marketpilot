@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),ts=require('../frontend/node_modules/typescript');
+const target={};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('frontend/src/lib/mtfContext.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:target,encodeURIComponent});
+const {studyPath,matchesStudy}=target;
+assert.equal(studyPath('TSLA','5m','15m',null,null),'/multi-timeframe/TSLA?base=5m&confirm=15m');
+assert.equal(studyPath('TSLA','5m','15m',123.9,'mtf-bt-abc'),'/multi-timeframe-backtest/mtf-bt-abc/study?as_of=123');
+assert.equal(studyPath('TSLA','5m','15m',null,'mtf-bt-abc'),'/multi-timeframe-backtest/mtf-bt-abc/study');
+const live={ticker:'TSLA',frames:[{interval:'5m'},{interval:'15m'}]};
+const saved={...live,snapshot:{id:'old',basis:'saved_inputs',verified:true}};
+assert.equal(matchesStudy(live,'TSLA','5m','15m',null),true);
+assert.equal(matchesStudy(live,'TSLA','5m','15m','old'),false);
+assert.equal(matchesStudy(saved,'TSLA','5m','15m','old'),true);
+assert.equal(matchesStudy(saved,'TSLA','5m','15m',null),false);
+assert.equal(matchesStudy(saved,'TSLA','5m','15m','other'),false);
+assert.equal(matchesStudy(saved,'AAPL','5m','15m','old'),false);
+assert.equal(matchesStudy(saved,'TSLA','15m','1h','old'),false);
+console.log('PASS: frozen/live source routing, integer replay cutoffs, stock/period/snapshot isolation');

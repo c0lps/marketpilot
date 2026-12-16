@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "marketpilot"
+version = "0.1.0"
+description = "Local US market workspace with traceable evidence and Vibe backtests"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "anyio>=4",
+    "uvicorn[standard]>=0.30",
+    "httpx>=0.28",
+    "pydantic>=2.10",
+    "python-dotenv>=1.0",
+    "pandas>=2.2",
+    "numpy>=2",
+    "duckdb>=1.2",
+    "feedparser>=6",
+    "defusedxml>=0.7",
+    "mcp>=1.26,<2",
+    "yfinance>=0.2.60",
+    "exchange-calendars>=4.8",
+    "scrapling>=0.4,<0.5",
+    "pypdf==6.21.1",
+]
+
+[project.optional-dependencies]
+sentiment = ["transformers>=4.45,<5", "torch>=2.6"]
+ml = ["lightgbm>=4.6", "scikit-learn>=1.6"]
+test = ["pytest>=8", "pytest-asyncio>=0.25"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/marketpilot"]
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+asyncio_mode = "auto"

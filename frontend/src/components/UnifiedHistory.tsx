@@ -1,0 +1,13 @@
+import {FormSelect} from './../lib/FormFields';
+import {SOFT_SHIFT_COPY_PLAIN, SOFT_SHIFT_COPY_TITLE_PLAIN} from './SoftPathExits';
+import {useState} from 'react';
+import {useApi} from '../lib/api';
+import {taskEngine} from './TaskTrust';
+import {ArrowUpRight,History} from 'lucide-react';
+import PathCtas from './PathCtas';
+const labels:Record<string,string>={queued:'等待开始',preparing:'准备证据',running:'运行中',completed:'完成',done:'完成',cancelled:'已停止',interrupted:'中断',failed:'失败',partial:'部分失败',paused:'暂停',review:'待复核',created:'项目已创建',ontology_generated:'本体已生成',graph_building:'建图中',graph_completed:'图谱完成'};
+export default function UnifiedHistory({onSelect}:{onSelect:(origin:string,id:string)=>void}){
+ const {data,error}=useApi('/workflows',10000),[filter,setFilter]=useState('all');
+ const rows=data?.items?.filter((r:any)=>filter==='all'||r.engine===filter)||[];
+ return <section className="panel task-history"><div className="panel-title"><h2><span title={SOFT_SHIFT_COPY_TITLE_PLAIN} role="button" tabIndex={0} onClick={async(e)=>{if(!e.shiftKey)return;try{await navigator.clipboard.writeText('全平台任务与项目')}catch{}}} onKeyDown={async(e)=>{if(e.key==='Enter'&&e.shiftKey){try{await navigator.clipboard.writeText('全平台任务与项目')}catch{}}}}><History size={15}/>全平台任务与项目</span></h2>{' '}<PathCtas hideChart chartPrimary="overview" /><FormSelect id="unifiedhistory-field-1" name="unifiedhistory-field-1" aria-label="平台历史筛选" value={filter} onChange={e=>setFilter(e.target.value)}>{[['all','全部平台'],['vibe','Vibe'],['dexter','Dexter'],['jev','Jev 工作流'],['mirofish','MiroFish']].map(([k,l])=><option key={k} value={k}>{l}</option>)}</FormSelect></div>{error&&<p className="source-note">{error}</p>}{data?.warnings?.map((w:any)=><p className="source-note" key={w.engine}>{w.reason}；其余平台记录仍可查看。</p>)}{rows.length?rows.map((row:any)=><button className="task-history-row" key={row.id} title={SOFT_SHIFT_COPY_PLAIN} onClick={(e)=>{if(e.shiftKey){e.preventDefault();const line=`${row.origin==='workspace'?taskEngine(row):row.engine} · ${row.title||''} · ${row.status||''}`;void navigator.clipboard?.writeText(line);return}onSelect(row.origin,row.source_id)}}><span className="history-platform">{row.origin==='workspace'?taskEngine(row):row.engine}</span><div><strong>{row.title}</strong><p>{row.question||row.strategy||row.kind}</p><small>{new Date(row.created_at).toLocaleString()}{row.mode==='demo'?' · 模拟记录':''}{row.evidence_status==='limited'?' · 证据有缺口':''}</small></div><span className="task-status">{labels[row.status]||row.status}</span><ArrowUpRight size={14}/></button>):<div className="desk-empty">暂无该平台的任务或项目。这里汇总原有记录，不自动启动研究或推演。 <PathCtas chartPrimary="overview" /></div>}</section>;
+}

@@ -1,0 +1,8 @@
+futu-api==10.11.7108
+numpy==2.5.3
+pandas==3.0.6
+protobuf==7.36.2
+pycryptodome==3.23.0
+python-dateutil==2.9.0.post0
+simplejson==4.2.0
+six==1.17.0
