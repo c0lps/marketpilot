@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" width="1440" height="360" role="img" aria-labelledby="name desc">
+  <title id="name">MarketPilot</title>
+  <desc id="desc">US equity research. A flight path weaves through candlesticks towards a compass.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0"><stop stop-color="#07121e"/><stop offset=".34" stop-color="#07121e"/><stop offset=".7" stop-color="#0a2131"/><stop offset="1" stop-color="#05111e"/></linearGradient>
+    <linearGradient id="fade"><stop stop-color="#07121e"/><stop offset="1" stop-color="#07121e" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#21f7cc" stop-opacity=".23"/><stop offset="1" stop-color="#18dab5" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#17d3af" stop-opacity=".24"/><stop offset="1" stop-color="#17d3af" stop-opacity="0"/></linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#407684" stroke-opacity=".36" stroke-width="1"/>
+      <circle r="1.4" fill="#5dade0" opacity=".48"/>
+    </pattern>
+    <clipPath id="card"><rect width="1440" height="360" rx="22"/></clipPath>
+    <g id="tick" stroke="#90c5c9"><path d="M0 -143v12 M-12 -142v5 M12 -142v5 M-24 -141v5 M24 -141v5"/></g>
+    <g id="dot"><circle r="13" fill="#102638" stroke="#64f9cf" stroke-opacity=".55"/><circle r="5" fill="#7effda"/></g>
+  </defs>
+  <g clip-path="url(#card)">
+    <path fill="url(#bg)" d="M0 0H1440V360H0Z"/>
+    <path fill="url(#grid)" d="M490 0H1440V360H490Z"/>
+    <circle cx="1134" cy="173" r="340" fill="url(#glow)"/>
+    <path fill="url(#fade)" d="M475 0H890V360H475Z"/>
+    <g fill="none" stroke="#68dfcb">
+      <circle cx="1134" cy="172" r="263" opacity=".19"/>
+      <circle cx="1134" cy="172" r="214" opacity=".25" stroke-dasharray="2 10"/>
+      <circle cx="1134" cy="172" r="155" opacity=".36"/>
+      <circle cx="1134" cy="172" r="123" opacity=".27"/>
+      <circle cx="1134" cy="172" r="80" opacity=".37" stroke-dasharray="2 5"/>
+      <path d="M1134 0V360M930 172H1396" stroke-dasharray="5 6" opacity=".44"/>
+    </g>
+    <g transform="translate(1134 172)" opacity=".84">
+      <use href="#tick"/><use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(60)"/>
+      <use href="#tick" transform="rotate(90)"/><use href="#tick" transform="rotate(120)"/><use href="#tick" transform="rotate(150)"/>
+      <use href="#tick" transform="rotate(180)"/><use href="#tick" transform="rotate(210)"/><use href="#tick" transform="rotate(240)"/>
+      <use href="#tick" transform="rotate(270)"/><use href="#tick" transform="rotate(300)"/><use href="#tick" transform="rotate(330)"/>
+    </g>
+    <g stroke-width="2" stroke="#4cbfa9" fill="#4cbfa9" opacity=".8">
+      <path d="M684 228v59m26-77v61m52-81v54m26-76v49m26-85v85m78-49v73m26-96v51m26-89v65m26-78v50m285 121v52m26-88v55m52-64v49m26-89v78"/>
+      <path stroke-width="11" d="M684 243v28m26-44v20m52-44v24m26-46v20m26-46v36m78 0v26m26-53v24m26-56v31m26-58v19m285 161v23m26-59v25m52-53v24m26-74v48"/>
+    </g>
+    <g stroke="#ff8b71" opacity=".86">
+      <path stroke-width="2" d="M736 216v56m104-129v68m26-31v55m130-157v85m26-36v67m285 44v55m78-114v69"/>
+      <path stroke-width="11" d="M736 227v25m104-95v36m26-4v30m130-118v40m26-4v39m285 82v19m78-84v28"/>
+    </g>
+    <path fill="url(#hill)" d="M514 329C672 332 735 242 814 242S925 312 1025 239L1134 172V360H514Z"/>
+    <path fill="none" stroke="#73ffda" stroke-width="3.5" d="M514 329C672 332 735 242 814 242S925 312 1025 239L1134 172"/>
+    <path fill="none" stroke="#73ffda" stroke-width="3" stroke-dasharray="9 10" d="M1134 172L1245 104Q1288 75 1366 81"/>
+    <use href="#dot" x="814" y="242"/><use href="#dot" x="1025" y="239"/>
+    <g transform="translate(1134 172) rotate(58)">
+      <path fill="#071b29" stroke="#0d2839" stroke-width="14" d="M0-88L48 54 0 31-48 54Z"/>
+      <path fill="#f6fffc" d="M0-88V31L-48 54Z"/>
+      <path fill="#60fbd0" d="M0-88V31L48 54Z"/>
+      <path fill="#289580" d="M0 31V53L48 54Z"/>
+    </g>
+    <g font-family="Menlo,Consolas,monospace" font-weight="bold">
+      <text x="68" y="75" font-size="19" letter-spacing="4" fill="#84efd3">US EQUITIES  /  RESEARCH DESK</text>
+      <text x="70" y="287" font-size="20" letter-spacing="2" fill="#b1cbd7">LOCAL FIRST<tspan fill="#52e3be">  /  </tspan>READ ONLY<tspan fill="#52e3be">  /  </tspan>MCP</text>
+    </g>
+    <text x="60" y="217" font-family="Arial,Helvetica,sans-serif" font-size="120" font-weight="bold" letter-spacing="-7" fill="#f5fbff">Market<tspan fill="#62f6c9">Pilot</tspan></text>
+  </g>
+</svg>
